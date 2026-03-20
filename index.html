@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdeaForge — Evolutionary Swarm Intelligence for Autonomous Ideation</title>
+    <meta name="description" content="IdeaForge: Not optimizing agents. Evolving ecologies. Not generating ideas. Cultivating innovation.">
+    <meta property="og:title" content="IdeaForge — Evolutionary Swarm Intelligence for Autonomous Ideation">
+    <meta property="og:description" content="Not optimizing agents. Evolving ecologies. Not generating ideas. Cultivating innovation.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="45" stroke="url(#navGrad)" stroke-width="4" fill="none"/>
+                    <circle cx="50" cy="30" r="6" fill="url(#navGrad)"/>
+                    <circle cx="30" cy="60" r="6" fill="url(#navGrad)"/>
+                    <circle cx="70" cy="60" r="6" fill="url(#navGrad)"/>
+                    <circle cx="50" cy="70" r="6" fill="url(#navGrad)"/>
+                    <line x1="50" y1="30" x2="30" y2="60" stroke="url(#navGrad)" stroke-width="2"/>
+                    <line x1="50" y1="30" x2="70" y2="60" stroke="url(#navGrad)" stroke-width="2"/>
+                    <line x1="30" y1="60" x2="70" y2="60" stroke="url(#navGrad)" stroke-width="2"/>
+                    <line x1="30" y1="60" x2="50" y2="70" stroke="url(#navGrad)" stroke-width="2"/>
+                    <line x1="70" y1="60" x2="50" y2="70" stroke="url(#navGrad)" stroke-width="2"/>
+                    <defs><linearGradient id="navGrad" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#c084fc"/></linearGradient></defs>
+                </svg>
+                <span>IdeaForge</span>
+            </a>
+            <div class="nav-links">
+                <a href="#motivation">Motivation</a>
+                <a href="#pillars">Framework</a>
+                <a href="#insights">Insights</a>
+                <a href="#comparison">Comparison</a>
+                <a href="#formula">The Formula</a>
+                <a href="#vision">Vision</a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#motivation">Motivation</a>
+        <a href="#pillars">Framework</a>
+        <a href="#insights">Insights</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#formula">The Formula</a>
+        <a href="#vision">Vision</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg">
+            <canvas id="heroCanvas"></canvas>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge anim-fade-up">Research Preview</div>
+            <h1 class="hero-title anim-fade-up" style="--delay: 0.1s">
+                Idea<span class="gradient-text">Forge</span>
+            </h1>
+            <h2 class="hero-subtitle anim-fade-up" style="--delay: 0.2s">
+                Evolutionary Swarm Intelligence<br>for Autonomous Ideation
+            </h2>
+            <p class="hero-tagline anim-fade-up" style="--delay: 0.3s">
+                Not optimizing agents. <em>Evolving ecologies.</em><br>
+                Not generating ideas. <em>Cultivating innovation.</em>
+            </p>
+            <div class="hero-abstract anim-fade-up" style="--delay: 0.4s">
+                <p>
+                    IdeaForge is a framework for autonomous scientific ideation that replaces single-agent optimization 
+                    with evolutionary ecology. Rather than prompting one LLM to "be creative," IdeaForge evolves diverse 
+                    populations of specialized agents that carry, mutate, recombine, and compete ideas as memetic entities — 
+                    mirroring how real scientific communities produce innovation not through individual genius, 
+                    but through the evolutionary dynamics of an intellectual ecosystem. The machine doesn't need to be creative. 
+                    The evolutionary process <em>is</em> creative.
+                </p>
+            </div>
+            <div class="hero-actions anim-fade-up" style="--delay: 0.5s">
+                <a href="#pillars" class="btn btn-primary">Explore the Framework</a>
+                <a href="https://github.com/DTennant/ideaforge" class="btn btn-secondary" target="_blank" rel="noopener">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator anim-fade-up" style="--delay: 0.8s">
+            <a href="#motivation">
+                <span>Scroll to explore</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Motivation Section -->
+    <section id="motivation" class="section">
+        <div class="container">
+            <div class="section-header anim-fade-up">
+                <span class="section-label">The Problem</span>
+                <h2 class="section-title">Why Single-Agent AI<br>Can't Innovate</h2>
+            </div>
+            <div class="motivation-grid">
+                <div class="motivation-text anim-fade-up">
+                    <blockquote class="big-quote">
+                        "Current AI systems optimize single agents on fixed benchmarks. But real innovation 
+                        requires evolving populations of diverse, interacting agents."
+                    </blockquote>
+                    <p>
+                        The dominant paradigm in AI research treats intelligence as a property of individual models — 
+                        bigger networks, better prompts, more RLHF. But scientific innovation has never worked this way. 
+                        Breakthroughs emerge from <strong>communities</strong>: competing research groups, cross-pollinating 
+                        disciplines, peer review ecosystems, and the slow accumulation of incremental insights that 
+                        occasionally crystallize into paradigm shifts.
+                    </p>
+                    <p>
+                        IdeaForge takes this insight seriously. Instead of asking "how do we make one LLM more creative?", 
+                        we ask: <strong>how do we evolve an ecology where creativity is an emergent property of the system?</strong>
+                    </p>
+                    <p>
+                        Ideas themselves become the unit of evolution — memetic entities carried and expressed by agent 
+                        phenotypes. The fitness landscape is endogenous: agents reshape it for each other. 
+                        And the result is open-ended evolution — not convergence to a fixed optimum, but an ever-expanding 
+                        frontier of innovation.
+                    </p>
+                </div>
+                <div class="motivation-visual anim-fade-up" style="--delay: 0.2s">
+                    <!-- Agent Ecology Speciation Tree SVG -->
+                    <div class="diagram-container">
+                        <svg viewBox="0 0 500 420" class="speciation-svg" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#818cf8"/>
+                                    <stop offset="100%" stop-color="#c084fc"/>
+                                </linearGradient>
+                                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#34d399"/>
+                                    <stop offset="100%" stop-color="#06b6d4"/>
+                                </linearGradient>
+                                <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fb923c"/>
+                                    <stop offset="100%" stop-color="#f472b6"/>
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Title -->
+                            <text x="250" y="25" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="Inter">Agent Ecology: From Homogeneity to Speciation</text>
+                            
+                            <!-- Generation labels -->
+                            <text x="20" y="75" fill="#475569" font-size="11" font-family="Inter">Gen 0</text>
+                            <text x="20" y="165" fill="#475569" font-size="11" font-family="Inter">Gen 50</text>
+                            <text x="20" y="265" fill="#475569" font-size="11" font-family="Inter">Gen 150</text>
+                            <text x="20" y="370" fill="#475569" font-size="11" font-family="Inter">Gen 500</text>
+                            
+                            <!-- Horizontal guide lines -->
+                            <line x1="65" y1="70" x2="480" y2="70" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
+                            <line x1="65" y1="160" x2="480" y2="160" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
+                            <line x1="65" y1="260" x2="480" y2="260" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
+                            <line x1="65" y1="365" x2="480" y2="365" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
+
+                            <!-- Gen 0: Single cluster -->
+                            <circle cx="250" cy="70" r="8" fill="#818cf8" opacity="0.7" class="node-pulse"/>
+                            <circle cx="235" cy="65" r="6" fill="#818cf8" opacity="0.5"/>
+                            <circle cx="265" cy="65" r="6" fill="#818cf8" opacity="0.5"/>
+                            <circle cx="245" cy="80" r="5" fill="#818cf8" opacity="0.4"/>
+                            <circle cx="260" cy="78" r="5" fill="#818cf8" opacity="0.4"/>
+                            
+                            <!-- Branching lines Gen 0 → Gen 50 -->
+                            <path d="M250,78 Q200,120 170,160" stroke="#818cf8" stroke-width="1.5" fill="none" opacity="0.4"/>
+                            <path d="M250,78 Q300,120 330,160" stroke="#818cf8" stroke-width="1.5" fill="none" opacity="0.4"/>
+                            
+                            <!-- Gen 50: Two emerging clusters -->
+                            <circle cx="170" cy="160" r="7" fill="#818cf8" opacity="0.7"/>
+                            <circle cx="155" cy="155" r="5" fill="#818cf8" opacity="0.5"/>
+                            <circle cx="180" cy="150" r="5" fill="#818cf8" opacity="0.5"/>
+                            <circle cx="165" cy="170" r="4" fill="#818cf8" opacity="0.4"/>
+                            
+                            <circle cx="330" cy="160" r="7" fill="#34d399" opacity="0.7"/>
+                            <circle cx="345" cy="155" r="5" fill="#34d399" opacity="0.5"/>
+                            <circle cx="320" cy="150" r="5" fill="#34d399" opacity="0.5"/>
+                            <circle cx="340" cy="170" r="4" fill="#34d399" opacity="0.4"/>
+                            
+                            <!-- Branching lines Gen 50 → Gen 150 -->
+                            <path d="M170,168 Q130,210 120,260" stroke="#818cf8" stroke-width="1.5" fill="none" opacity="0.3"/>
+                            <path d="M170,168 Q200,210 230,260" stroke="#818cf8" stroke-width="1.5" fill="none" opacity="0.3"/>
+                            <path d="M330,168 Q310,210 290,260" stroke="#34d399" stroke-width="1.5" fill="none" opacity="0.3"/>
+                            <path d="M330,168 Q370,210 400,260" stroke="#34d399" stroke-width="1.5" fill="none" opacity="0.3"/>
+                            
+                            <!-- Gen 150: Four species -->
+                            <!-- Species 1: Explorers -->
+                            <circle cx="120" cy="260" r="7" fill="#818cf8" opacity="0.8" filter="url(#glow)"/>
+                            <circle cx="105" cy="255" r="5" fill="#818cf8" opacity="0.5"/>
+                            <circle cx="130" cy="250" r="4" fill="#818cf8" opacity="0.5"/>
+                            <circle cx="110" cy="270" r="4" fill="#818cf8" opacity="0.4"/>
+                            
+                            <!-- Species 2: Synthesizers -->
+                            <circle cx="230" cy="260" r="7" fill="#c084fc" opacity="0.8" filter="url(#glow)"/>
+                            <circle cx="215" cy="255" r="5" fill="#c084fc" opacity="0.5"/>
+                            <circle cx="240" cy="250" r="4" fill="#c084fc" opacity="0.5"/>
+                            <circle cx="225" cy="270" r="4" fill="#c084fc" opacity="0.4"/>
+                            
+                            <!-- Species 3: Critics -->
+                            <circle cx="290" cy="260" r="7" fill="#34d399" opacity="0.8" filter="url(#glow)"/>
+                            <circle cx="300" cy="250" r="5" fill="#34d399" opacity="0.5"/>
+                            <circle cx="280" cy="252" r="4" fill="#34d399" opacity="0.5"/>
+                            
+                            <!-- Species 4: Specialists -->
+                            <circle cx="400" cy="260" r="7" fill="#06b6d4" opacity="0.8" filter="url(#glow)"/>
+                            <circle cx="415" cy="255" r="5" fill="#06b6d4" opacity="0.5"/>
+                            <circle cx="390" cy="252" r="4" fill="#06b6d4" opacity="0.5"/>
+                            <circle cx="405" cy="270" r="4" fill="#06b6d4" opacity="0.4"/>
+
+                            <!-- Branching to Gen 500 -->
+                            <path d="M120,268 Q100,315 90,365" stroke="#818cf8" stroke-width="1" fill="none" opacity="0.3"/>
+                            <path d="M120,268 Q145,315 155,365" stroke="#818cf8" stroke-width="1" fill="none" opacity="0.3"/>
+                            <path d="M230,268 Q220,315 210,365" stroke="#c084fc" stroke-width="1" fill="none" opacity="0.3"/>
+                            <path d="M230,268 Q250,315 260,365" stroke="#c084fc" stroke-width="1" fill="none" opacity="0.3"/>
+                            <path d="M290,268 Q300,315 310,365" stroke="#34d399" stroke-width="1" fill="none" opacity="0.3"/>
+                            <path d="M400,268 Q390,315 380,365" stroke="#06b6d4" stroke-width="1" fill="none" opacity="0.3"/>
+                            <path d="M400,268 Q420,315 440,365" stroke="#06b6d4" stroke-width="1" fill="none" opacity="0.3"/>
+
+                            <!-- Gen 500: Full ecosystem -->
+                            <circle cx="90" cy="365" r="6" fill="#818cf8" opacity="0.8"/>
+                            <circle cx="78" cy="360" r="4" fill="#818cf8" opacity="0.5"/>
+                            <circle cx="100" cy="358" r="3" fill="#818cf8" opacity="0.4"/>
+                            
+                            <circle cx="155" cy="365" r="6" fill="#a78bfa" opacity="0.8"/>
+                            <circle cx="143" cy="358" r="4" fill="#a78bfa" opacity="0.5"/>
+                            <circle cx="165" cy="358" r="3" fill="#a78bfa" opacity="0.4"/>
+
+                            <circle cx="210" cy="365" r="6" fill="#c084fc" opacity="0.8"/>
+                            <circle cx="198" cy="360" r="4" fill="#c084fc" opacity="0.5"/>
+                            <circle cx="222" cy="360" r="3" fill="#c084fc" opacity="0.4"/>
+                            
+                            <circle cx="260" cy="365" r="6" fill="#e879f9" opacity="0.8"/>
+                            <circle cx="250" cy="358" r="4" fill="#e879f9" opacity="0.5"/>
+                            <circle cx="272" cy="360" r="3" fill="#e879f9" opacity="0.4"/>
+
+                            <circle cx="310" cy="365" r="6" fill="#34d399" opacity="0.8"/>
+                            <circle cx="298" cy="360" r="4" fill="#34d399" opacity="0.5"/>
+                            <circle cx="320" cy="358" r="3" fill="#34d399" opacity="0.4"/>
+
+                            <circle cx="380" cy="365" r="6" fill="#06b6d4" opacity="0.8"/>
+                            <circle cx="368" cy="360" r="4" fill="#06b6d4" opacity="0.5"/>
+                            
+                            <circle cx="440" cy="365" r="6" fill="#fb923c" opacity="0.8"/>
+                            <circle cx="452" cy="360" r="4" fill="#fb923c" opacity="0.5"/>
+                            <circle cx="430" cy="358" r="3" fill="#fb923c" opacity="0.4"/>
+
+                            <!-- Species labels at bottom -->
+                            <text x="90" y="395" text-anchor="middle" fill="#818cf8" font-size="9" font-family="Inter" opacity="0.8">Explorers</text>
+                            <text x="155" y="395" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="Inter" opacity="0.8">Hybridizers</text>
+                            <text x="235" y="395" text-anchor="middle" fill="#c084fc" font-size="9" font-family="Inter" opacity="0.8">Synthesizers</text>
+                            <text x="310" y="395" text-anchor="middle" fill="#34d399" font-size="9" font-family="Inter" opacity="0.8">Critics</text>
+                            <text x="380" y="395" text-anchor="middle" fill="#06b6d4" font-size="9" font-family="Inter" opacity="0.8">Specialists</text>
+                            <text x="440" y="395" text-anchor="middle" fill="#fb923c" font-size="9" font-family="Inter" opacity="0.8">Mavericks</text>
+                        </svg>
+                        <p class="diagram-caption">Agents naturally speciate into diverse ecological roles through evolutionary pressure — this is emergence, not noise.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Pillars -->
+    <section id="pillars" class="section section-dark">
+        <div class="container">
+            <div class="section-header anim-fade-up">
+                <span class="section-label">The Framework</span>
+                <h2 class="section-title">Three Pillars of<br><span class="gradient-text">Evolutionary Ideation</span></h2>
+                <p class="section-desc">IdeaForge rests on three interlocking evolutionary systems — each powerful alone, transformative together.</p>
+            </div>
+
+            <!-- Pillar 1: EcoEvolve -->
+            <div class="pillar anim-fade-up" id="pillar-eco">
+                <div class="pillar-header">
+                    <div class="pillar-number">01</div>
+                    <div>
+                        <h3 class="pillar-title">EcoEvolve</h3>
+                        <p class="pillar-subtitle">Agent Ecology Evolution</p>
+                    </div>
+                </div>
+                <div class="pillar-body">
+                    <div class="pillar-text">
+                        <p class="pillar-lead">
+                            Not optimizing individual agents — <strong>evolving ecologies</strong>. 
+                            Where the population <em>is</em> the intelligence.
+                        </p>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <div class="feature-icon">🧬</div>
+                                <div>
+                                    <strong>Social Genes</strong>
+                                    <p>Traits like <code>help_seeking</code>, <code>trust_model</code>, and <code>collaboration_style</code> that only make sense in populations. An agent's fitness depends on who else exists.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">🌿</div>
+                                <div>
+                                    <strong>NEAT-Style Speciation</strong>
+                                    <p>Agents speciate via compatibility distance, protecting innovation by letting novel strategies develop without premature competition from the mainstream.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">📊</div>
+                                <div>
+                                    <strong>Three-Layer Ecological Fitness</strong>
+                                    <p>Raw performance → fitness sharing within species → ecological contribution. Selection operates at multiple scales simultaneously.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">🔄</div>
+                                <div>
+                                    <strong>Triple Co-Evolution</strong>
+                                    <p>Task Generator × Solver × Verifier — three populations that co-evolve, creating an ever-escalating challenge landscape.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pillar-callout">
+                            <strong>Key Finding from Social RSI:</strong> Agents naturally differentiate into distinct strategies — 
+                            explorers, exploiters, collaborators, skeptics. This is emergence, not noise. 
+                            The ecology self-organizes because differentiation is adaptive.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2: IdeaForge -->
+            <div class="pillar anim-fade-up" id="pillar-meme">
+                <div class="pillar-header">
+                    <div class="pillar-number" style="--accent: #34d399">02</div>
+                    <div>
+                        <h3 class="pillar-title" style="--accent: #34d399">IdeaForge</h3>
+                        <p class="pillar-subtitle">Memetic Evolution of Ideas</p>
+                    </div>
+                </div>
+                <div class="pillar-body">
+                    <div class="pillar-text">
+                        <p class="pillar-lead">
+                            Ideas as <strong>memes</strong> — evolving entities carried by agent hosts. 
+                            A dual evolutionary loop where ideas and agents co-evolve.
+                        </p>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <div class="feature-icon">💡</div>
+                                <div>
+                                    <strong>Dual Evolutionary Loop</strong>
+                                    <p>Idea evolution (memetic) ↔ agent evolution (operational). Ideas select for agents that can express them; agents select for ideas that make them fit.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">⏱️</div>
+                                <div>
+                                    <strong>Multi-Timescale Fitness Funnel</strong>
+                                    <p>T₀ seconds (novelty check) → T₁ hours (peer review) → T₂ days (empirical validation) → T₃ weeks (impact assessment). Each stage filters with increasing rigor.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">🔬</div>
+                                <div>
+                                    <strong>Structural Novelty</strong>
+                                    <p>Novelty measured as problem × method × domain combinations, not surface text similarity. "Apply transformers to protein folding" is novel because of the <em>combination</em>.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">⚡</div>
+                                <div>
+                                    <strong>Surprise Harvesting</strong>
+                                    <p>When experiments produce unexpected results, IdeaForge doesn't discard them — it seeds new ideas. Anomalies are innovation fuel.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">🔥</div>
+                                <div>
+                                    <strong>Controversy Bonus</strong>
+                                    <p>When AI reviewers diverge in their evaluations, it's a signal — not noise. Controversial ideas that survive are often stepping stones to breakthroughs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pillar-diagram">
+                        <!-- Dual Evolutionary Loop Diagram -->
+                        <div class="diagram-container">
+                            <svg viewBox="0 0 500 340" class="loop-svg" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="memeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#34d399"/>
+                                        <stop offset="100%" stop-color="#06b6d4"/>
+                                    </linearGradient>
+                                    <linearGradient id="agentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#818cf8"/>
+                                        <stop offset="100%" stop-color="#c084fc"/>
+                                    </linearGradient>
+                                    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+                                    </marker>
+                                    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+                                    </marker>
+                                </defs>
+                                
+                                <text x="250" y="22" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="Inter">Dual Evolutionary Loop</text>
+                                
+                                <!-- Memetic Loop (top) -->
+                                <ellipse cx="250" cy="120" rx="190" ry="60" stroke="url(#memeGrad)" stroke-width="2" fill="none" stroke-dasharray="8,4" opacity="0.3"/>
+                                <text x="250" y="55" text-anchor="middle" fill="#34d399" font-size="12" font-family="Inter" font-weight="600">MEMETIC EVOLUTION (Ideas)</text>
+                                
+                                <!-- Idea nodes on top loop -->
+                                <g class="loop-node">
+                                    <circle cx="100" cy="120" r="22" fill="#0f1729" stroke="#34d399" stroke-width="2"/>
+                                    <text x="100" y="116" text-anchor="middle" fill="#34d399" font-size="18">💡</text>
+                                    <text x="100" y="132" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Generate</text>
+                                </g>
+                                <g class="loop-node">
+                                    <circle cx="210" cy="72" r="22" fill="#0f1729" stroke="#34d399" stroke-width="2"/>
+                                    <text x="210" y="68" text-anchor="middle" fill="#34d399" font-size="18">🧬</text>
+                                    <text x="210" y="84" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Mutate</text>
+                                </g>
+                                <g class="loop-node">
+                                    <circle cx="310" cy="72" r="22" fill="#0f1729" stroke="#34d399" stroke-width="2"/>
+                                    <text x="310" y="68" text-anchor="middle" fill="#34d399" font-size="18">🔀</text>
+                                    <text x="310" y="84" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Recombine</text>
+                                </g>
+                                <g class="loop-node">
+                                    <circle cx="400" cy="120" r="22" fill="#0f1729" stroke="#34d399" stroke-width="2"/>
+                                    <text x="400" y="116" text-anchor="middle" fill="#34d399" font-size="18">⚖️</text>
+                                    <text x="400" y="132" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Select</text>
+                                </g>
+                                
+                                <!-- Arrows for top loop -->
+                                <path d="M122,108 L188,82" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" opacity="0.6"/>
+                                <path d="M232,72 L288,72" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" opacity="0.6"/>
+                                <path d="M332,82 L378,108" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" opacity="0.6"/>
+                                <path d="M400,142 C400,175 100,175 100,142" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" opacity="0.4" fill="none"/>
+                                
+                                <!-- Agent Loop (bottom) -->
+                                <ellipse cx="250" cy="250" rx="190" ry="60" stroke="url(#agentGrad)" stroke-width="2" fill="none" stroke-dasharray="8,4" opacity="0.3"/>
+                                <text x="250" y="315" text-anchor="middle" fill="#818cf8" font-size="12" font-family="Inter" font-weight="600">OPERATIONAL EVOLUTION (Agents)</text>
+                                
+                                <!-- Agent nodes on bottom loop -->
+                                <g class="loop-node">
+                                    <circle cx="100" cy="250" r="22" fill="#0f1729" stroke="#818cf8" stroke-width="2"/>
+                                    <text x="100" y="246" text-anchor="middle" fill="#818cf8" font-size="18">🤖</text>
+                                    <text x="100" y="262" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Express</text>
+                                </g>
+                                <g class="loop-node">
+                                    <circle cx="210" cy="295" r="22" fill="#0f1729" stroke="#818cf8" stroke-width="2"/>
+                                    <text x="210" y="291" text-anchor="middle" fill="#818cf8" font-size="18">🧪</text>
+                                    <text x="210" y="307" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Test</text>
+                                </g>
+                                <g class="loop-node">
+                                    <circle cx="310" cy="295" r="22" fill="#0f1729" stroke="#818cf8" stroke-width="2"/>
+                                    <text x="310" y="291" text-anchor="middle" fill="#818cf8" font-size="18">📈</text>
+                                    <text x="310" y="307" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Evaluate</text>
+                                </g>
+                                <g class="loop-node">
+                                    <circle cx="400" cy="250" r="22" fill="#0f1729" stroke="#818cf8" stroke-width="2"/>
+                                    <text x="400" y="246" text-anchor="middle" fill="#818cf8" font-size="18">🔧</text>
+                                    <text x="400" y="262" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Adapt</text>
+                                </g>
+                                
+                                <!-- Arrows for bottom loop -->
+                                <path d="M122,262 L188,285" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrowPurple)" opacity="0.6"/>
+                                <path d="M232,295 L288,295" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrowPurple)" opacity="0.6"/>
+                                <path d="M332,285 L378,262" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrowPurple)" opacity="0.6"/>
+                                <path d="M400,228 C400,195 100,195 100,228" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrowPurple)" opacity="0.4" fill="none"/>
+                                
+                                <!-- Cross-loop interaction arrows -->
+                                <path d="M115,142 L95,228" stroke="#f472b6" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen)" opacity="0.5"/>
+                                <path d="M385,228 L405,142" stroke="#f472b6" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowPurple)" opacity="0.5"/>
+                                
+                                <!-- Cross-loop labels -->
+                                <text x="78" y="188" fill="#f472b6" font-size="9" font-family="Inter" opacity="0.8">ideas shape</text>
+                                <text x="78" y="198" fill="#f472b6" font-size="9" font-family="Inter" opacity="0.8">agents</text>
+                                <text x="410" y="188" fill="#f472b6" font-size="9" font-family="Inter" opacity="0.8">agents shape</text>
+                                <text x="410" y="198" fill="#f472b6" font-size="9" font-family="Inter" opacity="0.8">ideas</text>
+                            </svg>
+                            <p class="diagram-caption">Ideas and agents co-evolve: ideas select for agents that can express them; agents select for ideas that increase their fitness.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 3: Emergent Protocols -->
+            <div class="pillar anim-fade-up" id="pillar-emerge">
+                <div class="pillar-header">
+                    <div class="pillar-number" style="--accent: #fb923c">03</div>
+                    <div>
+                        <h3 class="pillar-title" style="--accent: #fb923c">Emergent Protocols</h3>
+                        <p class="pillar-subtitle">Open-Ended Evolution</p>
+                    </div>
+                </div>
+                <div class="pillar-body">
+                    <div class="pillar-text">
+                        <p class="pillar-lead">
+                            Swarm evolution discovers coordination <strong>protocols</strong> that 
+                            single-agent optimization cannot even represent.
+                        </p>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <div class="feature-icon">🌊</div>
+                                <div>
+                                    <strong>Endogenous Fitness Landscapes</strong>
+                                    <p>Agents reshape the fitness landscape for each other. There is no fixed objective — the goal co-evolves with the population.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">♚</div>
+                                <div>
+                                    <strong>Red Queen Dynamics</strong>
+                                    <p>No permanent local optima. Continuous co-evolutionary pressure means agents must keep improving just to maintain their position. Stagnation is extinction.</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">🦠</div>
+                                <div>
+                                    <strong>Agent Cambrian Explosion</strong>
+                                    <p>Co-evolution creates new ecological niches, which create new agent types, which create new niches — a self-amplifying diversification cascade.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pillar-callout" style="--accent: #fb923c">
+                            <strong>The Key Insight:</strong> Single-agent optimization finds better solutions within a fixed space. 
+                            Ecological evolution expands the space of possible solutions. The most important innovations 
+                            aren't better answers — they're better <em>questions</em>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitness Funnel Section -->
+    <section class="section" id="funnel">
+        <div class="container">
+            <div class="section-header anim-fade-up">
+                <span class="section-label">Mechanism</span>
+                <h2 class="section-title">The Fitness Funnel</h2>
+                <p class="section-desc">Ideas pass through increasingly rigorous selection stages across multiple timescales.</p>
+            </div>
+            <div class="funnel-visual anim-fade-up">
+                <svg viewBox="0 0 700 380" class="funnel-svg" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="funnelGrad0" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#818cf8" stop-opacity="0.3"/>
+                            <stop offset="50%" stop-color="#818cf8" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.3"/>
+                        </linearGradient>
+                        <linearGradient id="funnelGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#c084fc" stop-opacity="0.3"/>
+                            <stop offset="50%" stop-color="#c084fc" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#c084fc" stop-opacity="0.3"/>
+                        </linearGradient>
+                        <linearGradient id="funnelGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#34d399" stop-opacity="0.3"/>
+                            <stop offset="50%" stop-color="#34d399" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#34d399" stop-opacity="0.3"/>
+                        </linearGradient>
+                        <linearGradient id="funnelGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#fb923c" stop-opacity="0.3"/>
+                            <stop offset="50%" stop-color="#fb923c" stop-opacity="0.15"/>
+                            <stop offset="100%" stop-color="#fb923c" stop-opacity="0.3"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Funnel stages -->
+                    <!-- T0: Seconds -->
+                    <polygon points="50,40 650,40 600,110 100,110" fill="url(#funnelGrad0)" stroke="#818cf8" stroke-width="1.5" opacity="0.8"/>
+                    <text x="350" y="65" text-anchor="middle" fill="#818cf8" font-size="14" font-family="Inter" font-weight="700">T₀ — Seconds</text>
+                    <text x="350" y="85" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Inter">Novelty Check · Structural Similarity Filter · Basic Feasibility</text>
+                    <text x="665" y="80" text-anchor="start" fill="#475569" font-size="11" font-family="Inter">~1000 ideas</text>
+
+                    <!-- T1: Hours -->
+                    <polygon points="100,120 600,120 530,190 170,190" fill="url(#funnelGrad1)" stroke="#c084fc" stroke-width="1.5" opacity="0.8"/>
+                    <text x="350" y="145" text-anchor="middle" fill="#c084fc" font-size="14" font-family="Inter" font-weight="700">T₁ — Hours</text>
+                    <text x="350" y="165" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Inter">AI Peer Review · Multi-Agent Debate · Controversy Scoring</text>
+                    <text x="665" y="160" text-anchor="start" fill="#475569" font-size="11" font-family="Inter">~100 ideas</text>
+
+                    <!-- T2: Days -->
+                    <polygon points="170,200 530,200 460,270 240,270" fill="url(#funnelGrad2)" stroke="#34d399" stroke-width="1.5" opacity="0.8"/>
+                    <text x="350" y="225" text-anchor="middle" fill="#34d399" font-size="14" font-family="Inter" font-weight="700">T₂ — Days</text>
+                    <text x="350" y="245" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Inter">Empirical Validation · Prototype Experiments · Ablation Studies</text>
+                    <text x="665" y="240" text-anchor="start" fill="#475569" font-size="11" font-family="Inter">~15 ideas</text>
+
+                    <!-- T3: Weeks -->
+                    <polygon points="240,280 460,280 410,350 290,350" fill="url(#funnelGrad3)" stroke="#fb923c" stroke-width="1.5" opacity="0.8"/>
+                    <text x="350" y="305" text-anchor="middle" fill="#fb923c" font-size="14" font-family="Inter" font-weight="700">T₃ — Weeks</text>
+                    <text x="350" y="325" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Inter">Impact Assessment · Cross-Domain Transfer · Publication-Ready</text>
+                    <text x="665" y="320" text-anchor="start" fill="#475569" font-size="11" font-family="Inter">~3 ideas</text>
+
+                    <!-- Decorative particles falling through -->
+                    <circle cx="200" cy="55" r="3" fill="#818cf8" opacity="0.6" class="particle-fall"/>
+                    <circle cx="350" cy="50" r="3" fill="#818cf8" opacity="0.6" class="particle-fall" style="animation-delay: 0.5s"/>
+                    <circle cx="500" cy="58" r="3" fill="#818cf8" opacity="0.6" class="particle-fall" style="animation-delay: 1s"/>
+                    <circle cx="280" cy="52" r="3" fill="#818cf8" opacity="0.6" class="particle-fall" style="animation-delay: 1.5s"/>
+                    <circle cx="420" cy="48" r="3" fill="#818cf8" opacity="0.6" class="particle-fall" style="animation-delay: 0.8s"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Five Original Insights -->
+    <section id="insights" class="section section-dark">
+        <div class="container">
+            <div class="section-header anim-fade-up">
+                <span class="section-label">Novel Contributions</span>
+                <h2 class="section-title">Five Original Insights</h2>
+                <p class="section-desc">Concepts that emerge from treating ideas as evolutionary entities in an agent ecology.</p>
+            </div>
+            <div class="insights-grid">
+                <div class="insight-card anim-fade-up" style="--delay: 0s">
+                    <div class="insight-number">01</div>
+                    <h4 class="insight-title">Idea Niche Construction</h4>
+                    <div class="insight-preview">Implementing an idea changes what ideas become possible next.</div>
+                    <div class="insight-detail">
+                        <p>Just as organisms modify their environment (beavers build dams, earthworms change soil), 
+                        implementing a research idea reshapes the landscape of possible future ideas. The invention of 
+                        the Transformer didn't just solve attention — it created an entirely new niche for scaling laws, 
+                        in-context learning, and prompt engineering research. IdeaForge models this explicitly: each 
+                        implemented idea updates the fitness landscape for all other ideas.</p>
+                    </div>
+                    <button class="insight-toggle" aria-label="Expand insight">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+                <div class="insight-card anim-fade-up" style="--delay: 0.1s">
+                    <div class="insight-number">02</div>
+                    <h4 class="insight-title">Idea Parasitism & Immune Systems</h4>
+                    <div class="insight-preview">Not all spreading ideas are good ideas. Meme fitness ≠ truth.</div>
+                    <div class="insight-detail">
+                        <p>Some ideas spread not because they're true or useful, but because they're catchy, 
+                        easy to implement, or produce impressive-looking (but misleading) results. IdeaForge 
+                        implements "immune systems" — verification agents that specifically evolve to detect 
+                        parasitic ideas: claims that replicate through the population without genuine empirical 
+                        support. This mirrors how real scientific communities develop peer review, replication 
+                        studies, and methodological criticism.</p>
+                    </div>
+                    <button class="insight-toggle" aria-label="Expand insight">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+                <div class="insight-card anim-fade-up" style="--delay: 0.2s">
+                    <div class="insight-number">03</div>
+                    <h4 class="insight-title">Phenotype Bottleneck</h4>
+                    <div class="insight-preview">Agent capabilities limit which ideas can be "expressed."</div>
+                    <div class="insight-detail">
+                        <p>An idea can only spread if agents have the capability to implement it. A brilliant 
+                        idea about protein structure prediction is useless in a population that can only do 
+                        text analysis. This creates co-evolutionary pressure: ideas drive agents to develop 
+                        new capabilities, and new capabilities unlock previously unexpressable ideas. The 
+                        phenotype bottleneck ensures that idea evolution and agent evolution remain coupled — 
+                        ideas can't evolve faster than the agents that carry them can grow.</p>
+                    </div>
+                    <button class="insight-toggle" aria-label="Expand insight">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+                <div class="insight-card anim-fade-up" style="--delay: 0.3s">
+                    <div class="insight-number">04</div>
+                    <h4 class="insight-title">Fitness Landscape Topology</h4>
+                    <div class="insight-preview">Paradigm clusters connected by narrow ridges of insight.</div>
+                    <div class="insight-detail">
+                        <p>The fitness landscape of ideas isn't smooth — it's rugged, with dense clusters 
+                        (paradigms) connected by narrow ridges (bridging insights). Most incremental work stays 
+                        within a cluster. Paradigm shifts require traversing a ridge — a path that looks 
+                        unpromising at every step but leads to a new peak. IdeaForge's diversity maintenance 
+                        ensures that some agents are always exploring ridges, even when the local gradient 
+                        points back to the cluster center. This is why ecology matters: monocultures never 
+                        find the ridges.</p>
+                    </div>
+                    <button class="insight-toggle" aria-label="Expand insight">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+                <div class="insight-card anim-fade-up" style="--delay: 0.4s">
+                    <div class="insight-number">05</div>
+                    <h4 class="insight-title">Autocatalytic Idea Sets</h4>
+                    <div class="insight-preview">Self-reinforcing innovation cycles that bootstrap themselves.</div>
+                    <div class="insight-detail">
+                        <p>Some sets of ideas are collectively self-sustaining: each idea in the set creates 
+                        conditions that support the others. The deep learning revolution is an autocatalytic set: 
+                        Transformers → Scaling Laws → Large-Scale Training → Better Architectures → 
+                        Emergent Capabilities → New Applications → More Funding → Better Hardware → even 
+                        Larger Scale Training. No single idea sustains itself, but the cycle is self-reinforcing. 
+                        IdeaForge searches for these autocatalytic sets explicitly, because they represent the 
+                        highest-impact innovation targets.</p>
+                    </div>
+                    <button class="insight-toggle" aria-label="Expand insight">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="comparison" class="section">
+        <div class="container">
+            <div class="section-header anim-fade-up">
+                <span class="section-label">Landscape</span>
+                <h2 class="section-title">How IdeaForge Compares</h2>
+                <p class="section-desc">IdeaForge isn't a better agent — it's a different paradigm entirely.</p>
+            </div>
+            <div class="table-wrapper anim-fade-up">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th class="highlight-col">IdeaForge</th>
+                            <th>AI Scientist</th>
+                            <th>FunSearch /<br>AlphaEvolve</th>
+                            <th>AutoResearch</th>
+                            <th>CrewAI /<br>AutoGen</th>
+                            <th>DSPy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="dim-label">Unit of Evolution</td>
+                            <td class="highlight-col"><strong>Ideas + Agents + Ecology</strong></td>
+                            <td>Paper drafts</td>
+                            <td>Code solutions</td>
+                            <td>Research plans</td>
+                            <td>Fixed agent roles</td>
+                            <td>Prompt parameters</td>
+                        </tr>
+                        <tr>
+                            <td class="dim-label">Population</td>
+                            <td class="highlight-col"><strong>Diverse, speciating</strong></td>
+                            <td>Single agent</td>
+                            <td>Code population</td>
+                            <td>Single agent</td>
+                            <td>Small fixed team</td>
+                            <td>Single pipeline</td>
+                        </tr>
+                        <tr>
+                            <td class="dim-label">Selection</td>
+                            <td class="highlight-col"><strong>Multi-timescale funnel</strong></td>
+                            <td>LLM self-review</td>
+                            <td>Exact evaluation</td>
+                            <td>LLM scoring</td>
+                            <td>Human feedback</td>
+                            <td>Metric-driven</td>
+                        </tr>
+                        <tr>
+                            <td class="dim-label">Novelty</td>
+                            <td class="highlight-col"><strong>Structural (P×M×D)</strong></td>
+                            <td>Prompt diversity</td>
+                            <td>Code novelty</td>
+                            <td>Topic variation</td>
+                            <td>N/A</td>
+                            <td>N/A</td>
+                        </tr>
+                        <tr>
+                            <td class="dim-label">Co-Evolution</td>
+                            <td class="highlight-col"><strong>Triple (Gen×Sol×Ver)</strong></td>
+                            <td>None</td>
+                            <td>Single-pop</td>
+                            <td>None</td>
+                            <td>None</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td class="dim-label">Open-Ended?</td>
+                            <td class="highlight-col"><strong>Yes — endogenous landscape</strong></td>
+                            <td>No</td>
+                            <td>Partially</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td class="dim-label">Social Dynamics</td>
+                            <td class="highlight-col"><strong>Emergent protocols</strong></td>
+                            <td>None</td>
+                            <td>None</td>
+                            <td>None</td>
+                            <td>Scripted roles</td>
+                            <td>None</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Formula -->
+    <section id="formula" class="section section-dark">
+        <div class="container">
+            <div class="section-header anim-fade-up">
+                <span class="section-label">Core Principle</span>
+                <h2 class="section-title">The Innovation<br><span class="gradient-text">Sweet Spot</span></h2>
+            </div>
+            <div class="formula-block anim-fade-up">
+                <div class="formula-equation">
+                    <div class="formula-line">
+                        <span class="formula-term low">P(idea | LLM)</span>
+                        <span class="formula-op">×</span>
+                        <span class="formula-term high">P(idea makes sense | LLM)</span>
+                    </div>
+                    <div class="formula-equals">=</div>
+                    <div class="formula-result">
+                        <span>Non-trivial</span> but <span>meaningful</span> idea
+                    </div>
+                    <div class="formula-label">= Innovation Sweet Spot</div>
+                </div>
+            </div>
+            <div class="formula-explanation anim-fade-up">
+                <div class="formula-card">
+                    <div class="formula-card-icon" style="color: #818cf8">×</div>
+                    <h4>Multiplication, Not Addition</h4>
+                    <p>
+                        IdeaForge = LLM × Evolution. The LLM provides the <em>makes sense</em> filter — 
+                        it can evaluate whether an idea is coherent, grounded, and feasible. Evolution provides 
+                        the <em>non-trivial</em> generator — exploring combinations that no single prompt would produce. 
+                        Neither alone is sufficient. Together, they find the sweet spot: ideas that are surprising 
+                        yet sound.
+                    </p>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-card-icon" style="color: #34d399">↺</div>
+                    <h4>Why This Works</h4>
+                    <p>
+                        An LLM prompted to "be creative" produces ideas with high P(idea|LLM) — common, expected, 
+                        already-known. Evolution explores the low-probability space systematically. The LLM then 
+                        filters for coherence. The result: a stream of ideas that are genuinely novel (evolution 
+                        wouldn't find them by chance) and genuinely viable (the LLM wouldn't flag them as nonsense).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision / CTA -->
+    <section id="vision" class="section">
+        <div class="container">
+            <div class="vision-content anim-fade-up">
+                <span class="section-label">The Vision</span>
+                <h2 class="vision-title">
+                    Automated Research Lab<br>
+                    <span class="gradient-text">as a Service</span>
+                </h2>
+                <p class="vision-text">
+                    Not an AI assistant that helps you write papers. An <strong>AI research team</strong> that 
+                    runs 24/7, evolves its own methodology, discovers its own research directions, validates its 
+                    own results, and gets better over time. A system where the next breakthrough isn't generated — 
+                    it <em>evolves</em>.
+                </p>
+                <div class="vision-features">
+                    <div class="vision-feature">
+                        <div class="vision-feature-icon">🔬</div>
+                        <h4>Always Running</h4>
+                        <p>Continuous evolution — not batch experiments, but a living research ecology that never sleeps.</p>
+                    </div>
+                    <div class="vision-feature">
+                        <div class="vision-feature-icon">📈</div>
+                        <h4>Self-Improving</h4>
+                        <p>The system evolves its own capabilities. Today's breakthrough becomes tomorrow's baseline.</p>
+                    </div>
+                    <div class="vision-feature">
+                        <div class="vision-feature-icon">🌐</div>
+                        <h4>Open-Ended</h4>
+                        <p>No convergence to a fixed point. The innovation frontier expands with every generation.</p>
+                    </div>
+                </div>
+                <div class="vision-cta">
+                    <a href="https://github.com/DTennant/ideaforge" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="45" stroke="url(#navGrad)" stroke-width="4" fill="none"/>
+                        <circle cx="50" cy="30" r="6" fill="url(#navGrad)"/>
+                        <circle cx="30" cy="60" r="6" fill="url(#navGrad)"/>
+                        <circle cx="70" cy="60" r="6" fill="url(#navGrad)"/>
+                        <circle cx="50" cy="70" r="6" fill="url(#navGrad)"/>
+                        <line x1="50" y1="30" x2="30" y2="60" stroke="url(#navGrad)" stroke-width="2"/>
+                        <line x1="50" y1="30" x2="70" y2="60" stroke="url(#navGrad)" stroke-width="2"/>
+                        <line x1="30" y1="60" x2="70" y2="60" stroke="url(#navGrad)" stroke-width="2"/>
+                        <line x1="30" y1="60" x2="50" y2="70" stroke="url(#navGrad)" stroke-width="2"/>
+                        <line x1="70" y1="60" x2="50" y2="70" stroke="url(#navGrad)" stroke-width="2"/>
+                    </svg>
+                    <span>IdeaForge</span>
+                </div>
+                <p class="footer-text">Evolutionary Swarm Intelligence for Autonomous Ideation</p>
+                <div class="footer-links">
+                    <a href="https://github.com/DTennant/ideaforge" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
